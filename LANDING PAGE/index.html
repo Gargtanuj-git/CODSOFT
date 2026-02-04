@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow - Premium Internship & Learning Platform</title>
+    <meta name="description" content="Launch your tech career with TechFlow - industry mentorship, real projects, and job placement guaranteed.">
+    <meta name="theme-color" content="#0066cc">
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT STYLING
+           ============================================ */
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #00d4ff;
+            --tertiary-color: #1a1a2e;
+            --text-dark: #1a1a2e;
+            --text-light: #666666;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --accent-green: #06d6a0;
+            --accent-orange: #ff6b35;
+            --accent-purple: #7c3aed;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s ease;
+        }
+
+        /* ============================================
+           GLOBAL & RESET STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           BUTTONS & CTA
+           ============================================ */
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 0.5rem;
+            z-index: -1;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============================================
+           CONTAINER & LAYOUT
+           ============================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 50%, #e6f2ff 100%);
+            padding: 5rem 2rem 7rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 102, 204, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            animation: slideInUp 0.8s ease-out;
+            background: linear-gradient(135deg, var(--text-dark), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-buttons .btn-primary {
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+            font-size: 1.05rem;
+            padding: 1rem 2.5rem;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 0.8s ease-out 0.3s both;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 450px;
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-purple) 50%, var(--secondary-color) 100%);
+            border-radius: 2rem;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 70%);
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        .hero-image-placeholder svg {
+            width: 70%;
+            height: 70%;
+            opacity: 0.95;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            background-color: var(--bg-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            max-width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--secondary-color) 50%, var(--accent-purple) 100%);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 6s ease-in-out infinite;
+        }
+
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background-color: var(--bg-light);
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0) 0%, rgba(0, 212, 255, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(12px);
+            box-shadow: var(--shadow-md);
+            border-left-color: var(--secondary-color);
+        }
+
+        .feature-item:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            min-width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        .feature-text h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-text p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           FEATURES / CARDS SECTION
+           ============================================ */
+        .features {
+            background-color: var(--bg-light);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border-radius: 1.2rem;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .card:nth-child(2) {
+            border-top-color: var(--accent-green);
+        }
+
+        .card:nth-child(3) {
+            border-top-color: var(--accent-orange);
+        }
+
+        .card:nth-child(4) {
+            border-top-color: var(--secondary-color);
+        }
+
+        .card:nth-child(5) {
+            border-top-color: var(--accent-purple);
+        }
+
+        .card:nth-child(6) {
+            border-top-color: var(--accent-green);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: var(--transition-fast);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .card:nth-child(2) .card-icon {
+            color: var(--accent-green);
+        }
+
+        .card:nth-child(3) .card-icon {
+            color: var(--accent-orange);
+        }
+
+        .card:nth-child(4) .card-icon {
+            color: var(--secondary-color);
+        }
+
+        .card:nth-child(5) .card-icon {
+            color: var(--accent-purple);
+        }
+
+        .card:nth-child(6) .card-icon {
+            color: var(--accent-green);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            gap: 0.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .card-link:hover {
+            gap: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        /* ============================================
+           HOW IT WORKS SECTION
+           ============================================ */
+        .how-it-works {
+            background-color: var(--bg-white);
+        }
+
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .process-step {
+            background: linear-gradient(135deg, var(--bg-light), var(--bg-white));
+            padding: 2.5rem 2rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .process-step:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .process-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            color: var(--primary-color);
+            transition: var(--transition-fast);
+        }
+
+        .process-step:hover .process-icon {
+            transform: scale(1.15);
+            color: var(--secondary-color);
+        }
+
+        .process-step h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .process-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .process-arrow svg {
+            width: 60px;
+            height: 25px;
+            color: var(--primary-color);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .process-flow {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .process-arrow {
+                transform: rotate(90deg);
+            }
+
+            .process-arrow svg {
+                width: 25px;
+                height: 60px;
+            }
+
+            .process-step {
+                padding: 2rem 1.5rem;
+            }
+        }
+        .benefits {
+            background-color: var(--bg-white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .career-growth-section {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--bg-light), var(--bg-white));
+            border-radius: 1.5rem;
+            border: 1px solid rgba(0, 102, 204, 0.1);
+        }
+
+        .career-growth-content {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .career-growth-content h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .career-growth-content p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .career-growth-visual {
+            width: 100%;
+            max-width: 500px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .benefit-box {
+            background: linear-gradient(135deg, var(--bg-light), var(--bg-white));
+            padding: 3rem 2rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 102, 204, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .benefit-box:hover {
+            background: linear-gradient(135deg, var(--bg-white), var(--bg-light));
+            border-color: var(--primary-color);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .benefit-box:hover::after {
+            opacity: 1;
+        }
+
+        .benefit-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            transition: var(--transition-fast);
+            display: inline-block;
+        }
+
+        .benefit-box:hover .benefit-number {
+            transform: scale(1.1);
+        }
+
+        .benefit-box h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .benefit-box p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           WHY CHOOSE US SECTION
+           ============================================ */
+        .why-choose {
+            background: linear-gradient(135deg, var(--tertiary-color), #2d2e44);
+            color: white;
+        }
+
+        .why-choose h2 {
+            color: white;
+        }
+
+        .why-choose .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-item {
+            padding: 2.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .why-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .why-item:hover::before {
+            opacity: 1;
+        }
+
+        .why-item-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: var(--transition-fast);
+        }
+
+        .why-item:hover .why-item-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .why-item h4 {
+            color: white;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .why-item p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials {
+            background-color: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 1.2rem;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--accent-green);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '❝';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 6rem;
+            color: rgba(0, 212, 255, 0.1);
+            font-weight: bold;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .testimonial-avatar svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .testimonial-card:hover .testimonial-avatar {
+            transform: scale(1.1);
+        }
+
+        .testimonial-stars {
+            color: var(--accent-orange);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.3rem;
+            transition: var(--transition-fast);
+        }
+
+        .testimonial-card:hover .testimonial-stars {
+            transform: scale(1.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-role {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section .btn-outline {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-links a:focus-visible {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                transform: translate(-50%, -50%);
+            }
+            50% {
+                transform: translate(-30%, -30%);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
+            }
+        }
+
+        @keyframes bounce-subtle {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN - TABLET
+           ============================================ */
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 4rem 1.5rem 5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-image-placeholder {
+                max-width: 300px;
+                height: 300px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image-placeholder {
+                max-width: 100%;
+                height: 300px;
+            }
+
+            .about-features {
+                order: -1;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .process-flow {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .process-arrow {
+                transform: rotate(90deg);
+                height: 60px;
+            }
+
+            .process-step {
+                padding: 2rem 1.5rem;
+            }
+
+            .career-growth-section {
+                padding: 2rem 1.5rem;
+                margin-top: 3rem;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN - MOBILE
+           ============================================ */
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 2.5rem 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem 4rem;
+                margin-top: 60px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                margin-bottom: 2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero-buttons {
+                gap: 0.5rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+                width: 100%;
+            }
+
+            .feature-item {
+                padding: 1.25rem;
+                gap: 1rem;
+            }
+
+            .feature-icon {
+                font-size: 2rem;
+                min-width: 50px;
+            }
+
+            .feature-text h4 {
+                font-size: 0.95rem;
+            }
+
+            .card {
+                padding: 1.75rem;
+            }
+
+            .card-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .benefit-box {
+                padding: 1.75rem 1rem;
+            }
+
+            .benefit-number {
+                font-size: 2rem;
+            }
+
+            .why-item {
+                padding: 1.75rem;
+            }
+
+            .why-item-icon {
+                font-size: 2rem;
+            }
+
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .testimonial-avatar {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 1rem;
+            }
+
+            .cta-section {
+                padding: 3rem 1rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.3rem;
+            }
+
+            .footer-content {
+                gap: 1.5rem;
+            }
+
+            .footer-column h4 {
+                font-size: 1rem;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .process-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step {
+                padding: 1.5rem 1rem;
+            }
+
+            .step-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .process-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .career-growth-section {
+                padding: 1.5rem 1rem;
+                margin-top: 2rem;
+            }
+
+            .career-growth-visual {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER & NAVIGATION
+         ============================================ -->
+    <header>
+        <nav>
+            <a href="#" class="logo">TechFlow</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#cta" class="btn btn-primary">Get Started</a></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Launch Your Tech Career with Confidence</h1>
+                <p>Join thousands of students and professionals who've transformed their careers through our comprehensive internship program and industry mentorship.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Start Your Journey</button>
+                    <button class="btn btn-secondary">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="heroGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.1" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Background shapes -->
+                        <circle cx="80" cy="60" r="60" fill="url(#heroGrad1)" opacity="0.6"/>
+                        <circle cx="320" cy="240" r="70" fill="url(#heroGrad1)" opacity="0.4"/>
+                        <!-- Human figure -->
+                        <circle cx="120" cy="80" r="18" fill="white" opacity="0.9"/>
+                        <path d="M 120 100 L 120 140" stroke="white" stroke-width="3" opacity="0.9"/>
+                        <path d="M 120 110 L 95 125" stroke="white" stroke-width="3" opacity="0.9"/>
+                        <path d="M 120 110 L 145 125" stroke="white" stroke-width="3" opacity="0.9"/>
+                        <path d="M 120 140 L 105 165" stroke="white" stroke-width="3" opacity="0.9"/>
+                        <path d="M 120 140 L 135 165" stroke="white" stroke-width="3" opacity="0.9"/>
+                        <!-- AI Interface elements -->
+                        <g filter="url(#glow)">
+                            <rect x="240" y="50" width="120" height="100" rx="10" fill="none" stroke="#00ff88" stroke-width="2" opacity="0.8"/>
+                            <circle cx="270" cy="85" r="6" fill="#00ff88" opacity="0.9"/>
+                            <circle cx="310" cy="90" r="5" fill="#00d4ff" opacity="0.8"/>
+                            <circle cx="340" cy="85" r="4" fill="#00ff88" opacity="0.7"/>
+                            <line x1="260" y1="110" x2="330" y2="110" stroke="#00d4ff" stroke-width="1.5" opacity="0.7"/>
+                            <line x1="260" y1="120" x2="310" y2="120" stroke="#00ff88" stroke-width="1.5" opacity="0.7"/>
+                            <line x1="260" y1="130" x2="325" y2="130" stroke="#00d4ff" stroke-width="1.5" opacity="0.7"/>
+                        </g>
+                        <!-- Connection line -->
+                        <path d="M 145 120 Q 185 110 240 80" stroke="#00d4ff" stroke-width="2" fill="none" opacity="0.6" stroke-dasharray="5,5"/>
+                        <!-- Data nodes -->
+                        <circle cx="200" cy="100" r="3" fill="#00ff88" opacity="0.8"/>
+                        <circle cx="220" cy="105" r="3" fill="#00d4ff" opacity="0.7"/>
+                        <!-- Grid background -->
+                        <path d="M 260 160 L 340 160" stroke="#00d4ff" stroke-width="1" opacity="0.3"/>
+                        <path d="M 260 180 L 340 180" stroke="#00d4ff" stroke-width="1" opacity="0.3"/>
+                        <path d="M 260 200 L 340 200" stroke="#00ff88" stroke-width="1" opacity="0.3"/>
+                        <path d="M 280 160 L 280 210" stroke="#00ff88" stroke-width="1" opacity="0.3"/>
+                        <path d="M 310 160 L 310 210" stroke="#00d4ff" stroke-width="1" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         ============================================ -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>Why Choose Our Platform?</h2>
+            <p class="section-subtitle">Designed for success, built for the future of tech talent</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    <svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="aboutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.2" />
+                                <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Left person -->
+                        <circle cx="80" cy="70" r="22" fill="white" opacity="0.85"/>
+                        <path d="M 80 95 L 80 140" stroke="white" stroke-width="2.5" opacity="0.85"/>
+                        <path d="M 80 105 L 55 125" stroke="white" stroke-width="2.5" opacity="0.85"/>
+                        <path d="M 80 105 L 105 125" stroke="white" stroke-width="2.5" opacity="0.85"/>
+                        <path d="M 80 140 L 65 175" stroke="white" stroke-width="2.5" opacity="0.85"/>
+                        <path d="M 80 140 L 95 175" stroke="white" stroke-width="2.5" opacity="0.85"/>
+                        <!-- Right person -->
+                        <circle cx="220" cy="75" r="20" fill="white" opacity="0.8"/>
+                        <path d="M 220 98 L 220 138" stroke="white" stroke-width="2.5" opacity="0.8"/>
+                        <path d="M 220 108 L 200 120" stroke="white" stroke-width="2.5" opacity="0.8"/>
+                        <path d="M 220 108 L 240 120" stroke="white" stroke-width="2.5" opacity="0.8"/>
+                        <path d="M 220 138 L 205 170" stroke="white" stroke-width="2.5" opacity="0.8"/>
+                        <path d="M 220 138 L 235 170" stroke="white" stroke-width="2.5" opacity="0.8"/>
+                        <!-- AI Bot in center -->
+                        <rect x="130" y="60" width="40" height="50" rx="8" fill="none" stroke="white" stroke-width="2" opacity="0.7"/>
+                        <circle cx="150" cy="75" r="4" fill="white" opacity="0.8"/>
+                        <line x1="145" y1="85" x2="155" y2="85" stroke="white" stroke-width="1.5" opacity="0.6"/>
+                        <line x1="140" y1="95" x2="160" y2="95" stroke="white" stroke-width="1.5" opacity="0.6"/>
+                        <!-- Connection nodes -->
+                        <circle cx="100" cy="110" r="2.5" fill="#00ff88" opacity="0.9"/>
+                        <circle cx="155" cy="120" r="2.5" fill="#00d4ff" opacity="0.9"/>
+                        <circle cx="200" cy="115" r="2.5" fill="#00ff88" opacity="0.8"/>
+                        <!-- Connection lines -->
+                        <path d="M 100 110 L 125 110" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+                        <path d="M 175 110 L 200 115" stroke="#00ff88" stroke-width="1.5" opacity="0.5"/>
+                        <!-- Books/Learning elements -->
+                        <rect x="50" y="195" width="25" height="30" fill="none" stroke="white" stroke-width="1.5" opacity="0.6" rx="2"/>
+                        <line x1="50" y1="205" x2="75" y2="205" stroke="white" stroke-width="1" opacity="0.4"/>
+                        <line x1="50" y1="215" x2="75" y2="215" stroke="white" stroke-width="1" opacity="0.4"/>
+                        <rect x="225" y="195" width="25" height="30" fill="none" stroke="white" stroke-width="1.5" opacity="0.6" rx="2"/>
+                        <line x1="225" y1="205" x2="250" y2="205" stroke="white" stroke-width="1" opacity="0.4"/>
+                        <line x1="225" y1="215" x2="250" y2="215" stroke="white" stroke-width="1" opacity="0.4"/>
+                        <!-- Upward arrow indicator -->
+                        <path d="M 150 240 L 150 250 M 150 250 L 145 245 M 150 250 L 155 245" stroke="white" stroke-width="2" opacity="0.7"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <h4>Industry-Aligned Curriculum</h4>
+                        <p>Learn skills that matter in the real world with content updated by top tech companies.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-text">
+                        <h4>Expert Mentorship</h4>
+                        <p>Get guidance from experienced professionals working at Fortune 500 companies.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💼</div>
+                    <div class="feature-text">
+                        <h4>Real-World Projects</h4>
+                        <p>Build a portfolio with projects that matter and impress hiring managers.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-text">
+                        <h4>Global Opportunities</h4>
+                        <p>Access internship and job placements with companies worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FEATURES SECTION
+         ============================================ -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>What You'll Learn</h2>
+            <p class="section-subtitle">Comprehensive skills to excel in the tech industry</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="15" y="20" width="70" height="60" rx="5" stroke="#0066cc"/>
+                        <circle cx="35" cy="40" r="6" fill="#0066cc"/>
+                        <circle cx="65" cy="45" r="5" fill="#00d4ff" opacity="0.7"/>
+                        <path d="M 30 60 Q 50 50 70 60" stroke="#06d6a0" stroke-width="2"/>
+                    </svg>
+                </span>
+                <h3>Full-Stack Development</h3>
+                <p>Master frontend and backend technologies including React, Node.js, and cloud deployment strategies.</p>
+                <a href="#" class="card-link">Learn more →</a>
+            </div>
+            <div class="card">
+                <span class="card-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="50" cy="50" r="35" stroke="#06d6a0"/>
+                        <path d="M 50 25 L 65 45 L 50 55 L 35 45 Z" fill="#06d6a0" opacity="0.3"/>
+                        <circle cx="50" cy="50" r="8" stroke="#06d6a0" stroke-width="1.5"/>
+                    </svg>
+                </span>
+                <h3>AI & Machine Learning</h3>
+                <p>Explore cutting-edge AI applications with Python, TensorFlow, and real-world use cases.</p>
+                <a href="#" class="card-link">Learn more →</a>
+            </div>
+            <div class="card">
+                <span class="card-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M 30 70 L 30 30 Q 30 15 50 15 Q 70 15 70 30 L 70 70" stroke="#ff6b35"/>
+                        <path d="M 35 70 L 65 70" stroke="#ff6b35" stroke-width="2.5"/>
+                        <circle cx="50" cy="45" r="12" fill="none" stroke="#ff6b35"/>
+                        <line x1="50" y1="38" x2="50" y2="52" stroke="#ff6b35"/>
+                    </svg>
+                </span>
+                <h3>Cybersecurity</h3>
+                <p>Develop security expertise and ethical hacking skills to protect systems and data.</p>
+                <a href="#" class="card-link">Learn more →</a>
+            </div>
+            <div class="card">
+                <span class="card-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="20" y="15" width="60" height="70" rx="8" stroke="#00d4ff"/>
+                        <path d="M 35 30 L 65 30" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M 35 45 L 65 45" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+                        <path d="M 35 60 L 65 60" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+                        <circle cx="50" cy="75" r="4" fill="#00d4ff"/>
+                    </svg>
+                </span>
+                <h3>Mobile Development</h3>
+                <p>Build native and cross-platform mobile apps for iOS and Android with modern frameworks.</p>
+                <a href="#" class="card-link">Learn more →</a>
+            </div>
+            <div class="card">
+                <span class="card-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="25" y="20" width="50" height="35" rx="3" stroke="#7c3aed"/>
+                        <line x1="30" y1="30" x2="70" y2="30" stroke="#7c3aed" stroke-width="1.5" opacity="0.5"/>
+                        <line x1="30" y1="40" x2="70" y2="40" stroke="#7c3aed" stroke-width="1.5" opacity="0.5"/>
+                        <path d="M 30 60 L 40 75 L 50 65 L 60 80 L 70 60" stroke="#7c3aed" stroke-width="2" fill="none"/>
+                    </svg>
+                </span>
+                <h3>Data Science</h3>
+                <p>Analyze data, create visualizations, and drive business decisions with advanced analytics.</p>
+                <a href="#" class="card-link">Learn more →</a>
+            </div>
+            <div class="card">
+                <span class="card-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M 30 60 Q 30 30 50 20 Q 70 30 70 60" stroke="#06d6a0"/>
+                        <circle cx="50" cy="70" r="12" stroke="#06d6a0"/>
+                        <path d="M 35 50 L 50 45 L 65 50" fill="#06d6a0" opacity="0.2"/>
+                    </svg>
+                </span>
+                <h3>Cloud Computing</h3>
+                <p>Deploy scalable applications on AWS, Azure, and Google Cloud with best practices.</p>
+                <a href="#" class="card-link">Learn more →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HOW IT WORKS SECTION
+         ============================================ -->
+    <section class="how-it-works">
+        <div class="section-title">
+            <h2>How Our Program Works</h2>
+            <p class="section-subtitle">4 simple steps to transform your career</p>
+        </div>
+        <div class="process-flow">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <svg class="process-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M 50 30 L 50 50 L 65 65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <h4>Enroll Today</h4>
+                <p>Join our community and start your learning journey with full access to resources.</p>
+            </div>
+            <div class="process-arrow">
+                <svg viewBox="0 0 60 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 10 10 L 50 10" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M 45 5 L 55 10 L 45 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <svg class="process-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="30" width="60" height="45" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M 30 40 L 40 45 L 50 35" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h4>Learn & Build</h4>
+                <p>Master skills with industry-aligned curriculum and work on real-world projects.</p>
+            </div>
+            <div class="process-arrow">
+                <svg viewBox="0 0 60 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 10 10 L 50 10" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M 45 5 L 55 10 L 45 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <svg class="process-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="8" fill="currentColor"/>
+                    <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+                <h4>Get Mentorship</h4>
+                <p>Connect with experienced mentors for 1-on-1 guidance and career advice.</p>
+            </div>
+            <div class="process-arrow">
+                <svg viewBox="0 0 60 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 10 10 L 50 10" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M 45 5 L 55 10 L 45 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <svg class="process-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 50 25 L 60 45 L 80 50 L 60 60 L 65 80 L 50 70 L 35 80 L 40 60 L 20 50 L 40 45 Z" fill="currentColor" opacity="0.7"/>
+                </svg>
+                <h4>Land Your Role</h4>
+                <p>Secure internship or full-time position with top tech companies globally.</p>
+            </div>
+        </div>
+    </section>
+    <section class="benefits" id="benefits">
+        <div class="section-title">
+            <h2>Internship Benefits</h2>
+            <p class="section-subtitle">Real advantages that shape your career</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-box">
+                <div class="benefit-number">10+</div>
+                <h4>Partner Companies</h4>
+                <p>Opportunities with leading tech companies and startups worldwide.</p>
+            </div>
+            <div class="benefit-box">
+                <div class="benefit-number">1000+</div>
+                <h4>Successful Placements</h4>
+                <p>Join thousands who've secured their dream internships and jobs.</p>
+            </div>
+            <div class="benefit-box">
+                <div class="benefit-number">92%</div>
+                <h4>Success Rate</h4>
+                <p>92% of our graduates get hired within 6 months of completion.</p>
+            </div>
+            <div class="benefit-box">
+                <div class="benefit-number">24/7</div>
+                <h4>Support Available</h4>
+                <p>Round-the-clock support from mentors and career advisors.</p>
+            </div>
+            <div class="benefit-box">
+                <div class="benefit-number">∞</div>
+                <h4>Lifetime Access</h4>
+                <p>Access course materials and resources forever after enrollment.</p>
+            </div>
+            <div class="benefit-box">
+                <div class="benefit-number">🏆</div>
+                <h4>Certification</h4>
+                <p>Industry-recognized certifications valued by top employers.</p>
+            </div>
+        </div>
+        <!-- Career Growth Visualization -->
+        <div class="career-growth-section">
+            <div class="career-growth-content">
+                <h3>Your Career Transformation</h3>
+                <p>See how our students progress from learners to professionals</p>
+            </div>
+            <svg class="career-growth-visual" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="careerGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" style="stop-color:#0066cc;stop-opacity:0.3" />
+                        <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+                <!-- Grid background -->
+                <line x1="40" y1="200" x2="380" y2="200" stroke="#e0e0e0" stroke-width="1"/>
+                <line x1="40" y1="150" x2="380" y2="150" stroke="#e0e0e0" stroke-width="0.5" opacity="0.5"/>
+                <line x1="40" y1="100" x2="380" y2="100" stroke="#e0e0e0" stroke-width="0.5" opacity="0.5"/>
+                <line x1="40" y1="50" x2="380" y2="50" stroke="#e0e0e0" stroke-width="0.5" opacity="0.5"/>
+                <!-- Bar 1 -->
+                <rect x="60" y="150" width="40" height="50" fill="url(#careerGrad)" opacity="0.6"/>
+                <!-- Bar 2 -->
+                <rect x="125" y="110" width="40" height="90" fill="url(#careerGrad)" opacity="0.7"/>
+                <!-- Bar 3 -->
+                <rect x="190" y="70" width="40" height="130" fill="url(#careerGrad)" opacity="0.85"/>
+                <!-- Bar 4 -->
+                <rect x="255" y="30" width="40" height="170" fill="url(#careerGrad)" opacity="0.95"/>
+                <!-- Labels -->
+                <text x="80" y="220" font-size="12" text-anchor="middle" fill="#666">Month 1</text>
+                <text x="145" y="220" font-size="12" text-anchor="middle" fill="#666">Month 3</text>
+                <text x="210" y="220" font-size="12" text-anchor="middle" fill="#666">Month 6</text>
+                <text x="275" y="220" font-size="12" text-anchor="middle" fill="#666">Month 12</text>
+                <!-- Y-axis labels -->
+                <text x="35" y="205" font-size="11" text-anchor="end" fill="#999">0%</text>
+                <text x="35" y="155" font-size="11" text-anchor="end" fill="#999">25%</text>
+                <text x="35" y="105" font-size="11" text-anchor="end" fill="#999">50%</text>
+                <text x="35" y="55" font-size="11" text-anchor="end" fill="#999">100%</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============================================
+         WHY CHOOSE US SECTION
+         ============================================ -->
+    <section class="why-choose">
+        <div class="section-title">
+            <h2>Why Thousands Choose TechFlow</h2>
+            <p class="section-subtitle">We're committed to your success</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-item">
+                <span class="why-item-icon">🎓</span>
+                <h4>Expert Curriculum</h4>
+                <p>Content designed and updated by professionals from tech giants like Google, Meta, and Amazon.</p>
+            </div>
+            <div class="why-item">
+                <span class="why-item-icon">🤝</span>
+                <h4>1-on-1 Mentorship</h4>
+                <p>Personalized guidance from experienced mentors who've walked the path you're taking.</p>
+            </div>
+            <div class="why-item">
+                <span class="why-item-icon">📈</span>
+                <h4>Career Growth</h4>
+                <p>Structured path from learning to internship to full-time employment opportunities.</p>
+            </div>
+            <div class="why-item">
+                <span class="why-item-icon">🌟</span>
+                <h4>Premium Community</h4>
+                <p>Network with ambitious peers, attend exclusive events, and build lasting connections.</p>
+            </div>
+            <div class="why-item">
+                <span class="why-item-icon">💡</span>
+                <h4>Innovation Focus</h4>
+                <p>Learn emerging technologies and work on cutting-edge projects that matter.</p>
+            </div>
+            <div class="why-item">
+                <span class="why-item-icon">🚀</span>
+                <h4>Job Guarantee</h4>
+                <p>We're confident in our program – get hired or get a full refund within 12 months.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS SECTION
+         ============================================ -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-title">
+            <h2>Success Stories</h2>
+            <p class="section-subtitle">Hear from our successful graduates</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="38" fill="#0066cc" opacity="0.1"/>
+                        <circle cx="40" cy="30" r="14" fill="#0066cc" opacity="0.3"/>
+                        <path d="M 20 65 Q 20 50 40 50 Q 60 50 60 65" fill="#0066cc" opacity="0.2"/>
+                    </svg>
+                </div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"TechFlow transformed my career. Within 3 months of completing the program, I landed a junior developer role at a top startup. The mentorship was invaluable!"</p>
+                <div class="testimonial-author">Sarah Chen</div>
+                <div class="testimonial-role">Software Engineer at TechStartup</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="38" fill="#06d6a0" opacity="0.1"/>
+                        <circle cx="40" cy="30" r="14" fill="#06d6a0" opacity="0.3"/>
+                        <path d="M 20 65 Q 20 50 40 50 Q 60 50 60 65" fill="#06d6a0" opacity="0.2"/>
+                    </svg>
+                </div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Coming from a non-tech background, I was nervous. But the curriculum was so well-structured and the mentors were incredibly supportive. Now I'm a full-stack developer!"</p>
+                <div class="testimonial-author">Michael Rodriguez</div>
+                <div class="testimonial-role">Full-Stack Developer at CloudTech</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-avatar">
+                    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="40" r="38" fill="#ff6b35" opacity="0.1"/>
+                        <circle cx="40" cy="30" r="14" fill="#ff6b35" opacity="0.3"/>
+                        <path d="M 20 65 Q 20 50 40 50 Q 60 50 60 65" fill="#ff6b35" opacity="0.2"/>
+                    </svg>
+                </div>
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The real-world projects were game-changers. My portfolio impressed interviewers so much that I got multiple offers. Best investment in myself ever made."</p>
+                <div class="testimonial-author">Priya Patel</div>
+                <div class="testimonial-role">Product Manager at InnovateCo</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CTA SECTION
+         ============================================ -->
+    <section class="cta-section" id="cta">
+        <svg class="cta-background" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <filter id="ctaNoise">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" />
+                </filter>
+                <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.05" />
+                    <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0.1" />
+                </linearGradient>
+            </defs>
+            <path d="M 0 100 Q 300 50 600 100 T 1200 100 L 1200 0 L 0 0 Z" fill="url(#ctaGrad)" filter="url(#ctaNoise)" opacity="0.4"/>
+            <path d="M 0 150 Q 300 100 600 150 T 1200 150 L 1200 300 L 0 300 Z" fill="url(#ctaGrad)" filter="url(#ctaNoise)" opacity="0.3"/>
+        </svg>
+        <div class="cta-content">
+            <h2>Ready to Transform Your Tech Career?</h2>
+            <p>Join our next cohort and get personalized mentorship from industry experts. Limited spots available.</p>
+            <button class="btn btn-outline">Enroll Now – Get 30% Off</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About TechFlow</h4>
+                <p>We're revolutionizing tech education through mentorship, real projects, and career placement support.</p>
+                <div class="social-links">
+                    <a href="#" title="LinkedIn">in</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="GitHub">⚙</a>
+                    <a href="#" title="Discord">👾</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TechFlow. All rights reserved. | Designed with ❤️ for the next generation of tech leaders</p>
+        </div>
+    </footer>
+</body>
+</html>
