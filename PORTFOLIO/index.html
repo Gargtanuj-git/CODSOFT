@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Premium Portfolio — 2026</title>
+    <meta name="description" content="Senior software engineer portfolio — building scalable systems for the AI era." />
+    <meta property="og:title" content="Premium Portfolio — 2026" />
+    <meta property="og:description" content="Building scalable systems for the AI-driven web." />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Lottie Web (JSON player) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <div class="brand">
+          <a href="#" aria-label="Homepage" class="brand-link">Your Name</a>
+        </div>
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle theme"></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg-media">
+          <img src="assets/images/hero-bg-placeholder.jpg" alt="" class="hero-bg" />
+          <div id="lottie-hero" class="lottie-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-inner">
+          <h1 id="hero-title" class="hero-title">Your Name</h1>
+          <p class="hero-tagline">Building scalable systems for the AI-driven web</p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="assets/resume/Your-Name-Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download Resume</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="about-title" class="section-title"><span class="emoji-wink">👤</span> About</h2>
+            <p class="section-meta">Who I am and what I ship</p>
+          </div>
+          <div class="about-grid">
+            <div class="about-media">
+              <img src="assets/images/profile-placeholder.jpg" alt="Professional portrait placeholder" class="profile-img" />
+            </div>
+            <div class="about-content">
+              <p class="body">
+                Senior software engineer focused on designing and delivering scalable, reliable systems across the stack. I prioritize strong architectural foundations, clear interfaces, and performance. Comfortable with modern front-end ecosystems, cloud-native backends, and pragmatic DevOps.
+              </p>
+              <ul class="about-highlights">
+                <li>Ship production-grade features with measurable impact</li>
+                <li>Optimize for performance, accessibility, and maintainability</li>
+                <li>Align technical decisions with product outcomes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="skills-title" class="section-title"><span class="emoji-sparkle">✨</span> Skills</h2>
+            <p class="section-meta">Core capabilities grouped for clarity</p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card" aria-label="Frontend">
+              <h3 class="skill-title"><span class="emoji-rotate">🎨</span> Frontend</h3>
+              <ul class="skill-list">
+                <li>HTML5, CSS (Grid/Flex)</li>
+                <li>Accessibility & UX systems</li>
+                <li>Vanilla JS (ES Modules)</li>
+              </ul>
+            </article>
+            <article class="skill-card" aria-label="Backend">
+              <h3 class="skill-title"><span class="emoji-pulse">⚙️</span> Backend</h3>
+              <ul class="skill-list">
+                <li>Node.js (REST)</li>
+                <li>Authentication & security</li>
+                <li>Performance profiling</li>
+              </ul>
+            </article>
+            <article class="skill-card" aria-label="Tools">
+              <h3 class="skill-title"><span class="emoji-bounce">🛠️</span> Tools</h3>
+              <ul class="skill-list">
+                <li>Git & CI/CD</li>
+                <li>Cloud & containers</li>
+                <li>Design systems</li>
+              </ul>
+            </article>
+            <article class="skill-card" aria-label="Core CS Concepts">
+              <h3 class="skill-title"><span class="emoji-flip">🧠</span> Core CS</h3>
+              <ul class="skill-list">
+                <li>Data structures & algorithms</li>
+                <li>Systems design & caching</li>
+                <li>Networking & concurrency</li>
+              </ul>
+            </article>
+          </div>
+          <div id="lottie-skills" class="lottie-inline" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="projects-title" class="section-title"><span class="emoji-rocket">🚀</span> Projects</h2>
+            <p class="section-meta">Selected work — case-study format</p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <img src="assets/images/project-concept-1.jpg" alt="Conceptual AI project illustration" class="project-img" />
+              <div class="project-content">
+                <h3 class="project-title"><span class="emoji-slide-in">📊</span> Observability Dashboard</h3>
+                <p class="project-problem"><strong>Problem:</strong> Fragmented telemetry made incident response slow.</p>
+                <p class="project-solution"><strong>Solution:</strong> Unified metrics, logs, and traces into a cohesive dashboard with high-signal alerting.</p>
+                <ul class="project-tags">
+                  <li>CSS Grid</li>
+                  <li>Web Components</li>
+                  <li>Node.js</li>
+                </ul>
+                <p class="project-note">Key takeaway: Ship clarity-first interfaces to reduce MTTR.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <img src="assets/images/project-concept-2.jpg" alt="Conceptual AI project illustration" class="project-img" />
+              <div class="project-content">
+                <h3 class="project-title"><span class="emoji-swing">🤖</span> AI-Assisted Code Review</h3>
+                <p class="project-problem"><strong>Problem:</strong> Manual reviews missed performance red flags.</p>
+                <p class="project-solution"><strong>Solution:</strong> Policy-driven checks highlighting hotspots and accessibility issues pre-merge.</p>
+                <ul class="project-tags">
+                  <li>Accessibility</li>
+                  <li>Performance</li>
+                  <li>Design System</li>
+                </ul>
+                <p class="project-note">Key takeaway: Design guardrails; automate the predictable.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <img src="assets/images/project-concept-3.jpg" alt="Conceptual AI project illustration" class="project-img" />
+              <div class="project-content">
+                <h3 class="project-title"><span class="emoji-rotate-fast">⚡</span> Realtime Collaboration Canvas</h3>
+                <p class="project-problem"><strong>Problem:</strong> Teams struggled to coordinate design/engineering flow.</p>
+                <p class="project-solution"><strong>Solution:</strong> Created a low-latency canvas with versioned components and semantic annotations.</p>
+                <ul class="project-tags">
+                  <li>Flexbox</li>
+                  <li>Grid</li>
+                  <li>UX Systems</li>
+                </ul>
+                <p class="project-note">Key takeaway: Calm motion, high information density.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESUME ================= -->
+      <section id="resume" class="section" aria-labelledby="resume-title">
+        <div class="container resume">
+          <div class="section-header">
+            <h2 id="resume-title" class="section-title"><span class="emoji-file">📄</span> Resume</h2>
+            <p class="section-meta">Concise, scannable — downloadable PDF</p>
+          </div>
+          <p class="body">View a clean PDF summarizing roles, impact, and skills.</p>
+          <a class="btn btn-primary btn-glow" href="assets/resume/Your-Name-Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="container contact">
+          <div class="section-header">
+            <h2 id="contact-title" class="section-title"><span class="emoji-envelope">📮</span> Contact</h2>
+            <p class="section-meta">Direct, distraction-free ways to reach me</p>
+          </div>
+          <ul class="contact-list">
+            <li><a href="mailto:yourname@email.com">yourname@email.com</a></li>
+            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+            <li><a href="https://www.linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/yourhandle" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+          <div id="lottie-divider" class="lottie-divider" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <p>© 2026 Your Name</p>
+        <p>Built with semantic HTML & modern CSS — 2026</p>
+      </div>
+    </footer>
+
+    <!-- Theme toggle + Lottie initialization -->
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var storageKey = 'theme';
+        var saved = localStorage.getItem(storageKey);
+        if (saved === 'light' || saved === 'dark') {
+          html.setAttribute('data-theme', saved);
+        } else {
+          html.setAttribute('data-theme', 'dark');
+        }
+        var btn = document.getElementById('themeToggle');
+        if (btn) {
+          var updatePressed = function () {
+            btn.setAttribute('aria-pressed', html.getAttribute('data-theme') === 'dark' ? 'false' : 'true');
+          };
+          updatePressed();
+          btn.addEventListener('click', function () {
+            var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem(storageKey, next);
+            updatePressed();
+          });
+        }
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function initLottie(id, jsonPath) {
+          var el = document.getElementById(id);
+          if (!el || reduceMotion || !window.lottie) return;
+          try {
+            window.lottie.loadAnimation({
+              container: el,
+              renderer: 'svg',
+              loop: true,
+              autoplay: true,
+              path: jsonPath,
+              rendererSettings: { preserveAspectRatio: 'xMidYMid slice' }
+            });
+          } catch (e) {
+            // Lottie file not found - silently continue
+          }
+        }
+
+        initLottie('lottie-hero', 'assets/lottie/hero.json');
+        initLottie('lottie-skills', 'assets/lottie/skills.json');
+        initLottie('lottie-divider', 'assets/lottie/divider.json');
+      })();
+    </script>
+  </body>
+</html>
